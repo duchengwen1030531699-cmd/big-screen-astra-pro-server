@@ -1,0 +1,28 @@
+{
+  "name": "big-screen-astra-pro-server",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Standalone Worker + D1 + R2 backend API server for Big Screen Astra Pro",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "build": "node scripts/clean-build.mjs && node scripts/build-server.mjs",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "wrangler d1 migrations apply DB --local --config wrangler.local.json",
+    "format": "prettier --no-error-on-unmatched-pattern --write \"server/**/*.js\" \"db/**/*.js\" \"scripts/**/*.mjs\"",
+    "format:check": "prettier --no-error-on-unmatched-pattern --check \"server/**/*.js\" \"db/**/*.js\" \"scripts/**/*.mjs\"",
+    "test": "node scripts/verify-server.mjs && node scripts/verify-agent-server.mjs && node scripts/verify-agent-stream.mjs && node scripts/verify-reply-language.mjs"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.0"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.10",
+    "esbuild": "^0.25.0",
+    "prettier": "^3.5.3",
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,7 @@
+dist
+node_modules
+public
+.wrangler
+drizzle
+package-lock.json
+pnpm-lock.yaml

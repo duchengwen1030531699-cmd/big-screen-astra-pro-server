@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.*
+*.tar.gz
+
+.wrangler/
+*.log
+
+.dev.vars
+.dev.vars.*
+!.env.example
+!.dev.vars.example
